@@ -2057,3 +2057,404 @@ details.tech p { color: var(--muted); font-size: 14px; margin: 10px 0 0; }
   color: #7FD1A0;
 }
 .ps-footer-text small { font-size: 12px; opacity: .8; }
+
+/* ==========================================================================
+   RESPONSIVIDADE COMPLETA — TABLETS (<= 768px) E SMARTPHONES (<= 480px)
+   Isolada estritamente em Media Queries para manter o desktop 100% intacto.
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  /* 1. Cabeçalho e Menu Fixo Compacto */
+  .bar {
+    padding: 10px 16px;
+    gap: 8px 12px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .brand small {
+    font-size: 11px;
+  }
+
+  .admin-login-btn {
+    padding: 5px 12px;
+    font-size: 12.5px;
+  }
+
+  nav {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav button {
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+
+  main {
+    padding: 24px 16px 44px;
+  }
+
+  main section + section {
+    margin-top: 48px;
+    padding-top: 36px;
+  }
+
+  /* 2. Visão Geral, Barra de Status e Mapa das 6 Vagas */
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-status-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .status-bar-left,
+  .status-bar-right {
+    width: 100%;
+  }
+
+  .iot-hardware-pill {
+    width: 100%;
+    justify-content: flex-start;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .lot {
+    max-width: 100%;
+    width: 100%;
+    padding: 14px;
+  }
+
+  .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* 3. Métricas em Grid 2x2 */
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 28px;
+  }
+
+  .stats > div {
+    padding: 14px 12px;
+  }
+
+  .stats > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .stats > div:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .stats .num {
+    font-size: 32px;
+  }
+
+  /* 4. Formulário de Reserva (Coluna Única 100%) */
+  .reserve-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .panel {
+    max-width: 100%;
+    width: 100%;
+    padding: 20px 18px;
+  }
+
+  .time-dropdown-menu,
+  .spot-dropdown-menu {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* 5. Estatísticas e Gráfico Diário (08h às 23h sem estourar largura) */
+  .day-selector-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .day-badge-live {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .day-selector {
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+
+  .day-selector button {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+  }
+
+  .chart {
+    width: 100%;
+    max-width: 100%;
+    height: 190px;
+    gap: 3px;
+    overflow: hidden;
+  }
+
+  .hrs {
+    width: 100%;
+    max-width: 100%;
+    gap: 3px;
+  }
+
+  /* 6. Seção Sobre e Rodapé em Coluna Única */
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ps-footer {
+    padding: 36px 16px 24px;
+  }
+
+  .ps-footer-grid {
+    grid-template-columns: 1fr;
+    justify-items: flex-start;
+    gap: 22px;
+  }
+
+  .ps-footer-item {
+    width: 100%;
+  }
+
+  /* 7. Modais (Login, Cadastro, Admin e Cancelamento) */
+  .modal-card,
+  .auth-card {
+    max-width: 100%;
+    width: 100%;
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-banner {
+    font-size: 11.5px;
+    padding: 6px 10px;
+  }
+
+  /* Cabeçalho ultra-compacto no smartphone */
+  .bar {
+    padding: 8px 12px;
+    gap: 6px 8px;
+  }
+
+  .brand svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand {
+    font-size: 16.5px;
+    gap: 8px;
+  }
+
+  .brand small {
+    font-size: 10.5px;
+  }
+
+  .admin-login-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  nav {
+    gap: 4px;
+  }
+
+  nav button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  /* Tipografia e Contador Principal */
+  h1 {
+    font-size: clamp(24px, 6.8vw, 30px);
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 6vw, 26px);
+  }
+
+  .big .num {
+    font-size: clamp(72px, 20vw, 96px);
+  }
+
+  /* Mapa das 6 Vagas adaptado para telas estreitas */
+  .lot {
+    padding: 12px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+
+  .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .spot {
+    aspect-ratio: 3 / 4.2;
+    padding: 6px;
+  }
+
+  .spot b {
+    font-size: 12px;
+  }
+
+  .spot em {
+    font-size: 10px;
+  }
+
+  .legend {
+    gap: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Grid 2x2 das 4 métricas do topo */
+  .stats .num {
+    font-size: 28px;
+  }
+
+  .stats p {
+    font-size: 12.5px;
+  }
+
+  /* Formulário de Reserva 100% de largura (font-size 16px evita zoom no iOS) */
+  .panel {
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+
+  input,
+  select,
+  .spot-combobox-btn {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  button.cta {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+
+  .res-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-cancel-res {
+    width: 100%;
+    text-align: center;
+    padding: 8px 12px;
+  }
+
+  /* Gráfico de Barras Diárias (08h às 23h) compacto */
+  .day-selector button {
+    font-size: 11.5px;
+    padding: 5px 4px;
+  }
+
+  .chart {
+    height: 165px;
+    gap: 2px;
+    margin: 14px 0 6px;
+  }
+
+  .chart div {
+    font-size: 0;
+  }
+
+  .hrs {
+    gap: 2px;
+    font-size: 10px;
+  }
+
+  .hrs span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  .stats-log {
+    padding: 14px;
+  }
+
+  .stats-log li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  /* Cards Sobre e Modais empilhados em 1 coluna (100% de largura) */
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-overlay,
+  .auth-overlay {
+    padding: 12px;
+  }
+
+  .modal-card,
+  .auth-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .modal-title,
+  .auth-title {
+    font-size: 18px;
+  }
+
+  .modal-actions,
+  .auth-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .modal-btn,
+  .auth-btn-primary,
+  .auth-btn-secondary {
+    width: 100%;
+  }
+}
