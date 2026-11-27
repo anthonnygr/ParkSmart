@@ -1,0 +1,355 @@
+/* =============================================================================
+   ParkSmart — Estilos do Sistema de Autenticação (auth.css)
+   Plug-and-play: não altera nada do CSS existente do painel principal.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   OVERLAY / FUNDO ESCURO DOS MODAIS DE AUTH
+   --------------------------------------------------------------------------- */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 14, 0.80);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.26s ease, visibility 0.26s ease;
+}
+
+.auth-overlay.auth-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------------------------------------------------------------------------
+   CARD CENTRAL DO MODAL
+   --------------------------------------------------------------------------- */
+.auth-card {
+  background: var(--surface, #F7FAF5);
+  border: 1px solid var(--line, #CBD8CB);
+  border-radius: 24px;
+  padding: 32px 30px 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.40), 0 0 0 1px rgba(255,255,255,0.06);
+  transform: scale(0.93) translateY(14px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.auth-overlay.auth-active .auth-card {
+  transform: scale(1) translateY(0);
+}
+
+/* Animação de tremida para erro de login */
+.auth-shake {
+  animation: authShake 0.38s ease;
+}
+
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* ---------------------------------------------------------------------------
+   BOTÃO DE FECHAR (X)
+   --------------------------------------------------------------------------- */
+.auth-btn-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg, #EAF0E8);
+  border: 1px solid var(--line, #CBD8CB);
+  color: var(--muted, #55695B);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, transform 0.18s;
+  line-height: 1;
+}
+
+.auth-btn-close:hover {
+  background: var(--line, #CBD8CB);
+  color: var(--ink, #17281E);
+  transform: scale(1.1);
+}
+
+/* ---------------------------------------------------------------------------
+   CABEÇALHO DO MODAL
+   --------------------------------------------------------------------------- */
+.auth-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.auth-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(30, 74, 51, 0.12);
+  border: 1px solid rgba(30, 74, 51, 0.22);
+  color: var(--forest, #1E4A33);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.auth-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--forest, #1E4A33);
+  margin-bottom: 2px;
+}
+
+.auth-title {
+  font-family: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink, #17281E);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ---------------------------------------------------------------------------
+   CAMPOS DO FORMULÁRIO
+   --------------------------------------------------------------------------- */
+.auth-field {
+  margin-bottom: 14px;
+}
+
+.auth-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #17281E);
+  margin-bottom: 6px;
+  font-family: Figtree, sans-serif;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line, #CBD8CB);
+  background: var(--bg, #EAF0E8);
+  color: var(--ink, #17281E);
+  font-size: 14px;
+  font-family: Figtree, sans-serif;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-input:focus {
+  border-color: #1E4A33;
+  box-shadow: 0 0 0 3px rgba(30, 74, 51, 0.18);
+}
+
+/* ---------------------------------------------------------------------------
+   MENSAGEM DE ERRO
+   --------------------------------------------------------------------------- */
+.auth-erro {
+  display: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #DC2626;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   BOTÕES DE AÇÃO
+   --------------------------------------------------------------------------- */
+.auth-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.auth-btn-primary {
+  flex: 1;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--forest, #1E4A33);
+  color: #fff;
+  border: none;
+  font-family: Figtree, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(30, 74, 51, 0.30);
+}
+
+.auth-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(30, 74, 51, 0.40);
+}
+
+.auth-btn-secondary {
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1.5px solid var(--line, #CBD8CB);
+  color: var(--ink, #17281E);
+  font-family: Figtree, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.auth-btn-secondary:hover {
+  background: var(--bg, #EAF0E8);
+  border-color: var(--muted, #55695B);
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------------------------
+   LINK PARA ALTERNAR ENTRE LOGIN E CADASTRO
+   --------------------------------------------------------------------------- */
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted, #55695B);
+  font-family: Figtree, sans-serif;
+}
+
+.auth-switch-link {
+  color: var(--forest, #1E4A33);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+.auth-switch-link:hover {
+  opacity: 0.8;
+}
+
+/* ---------------------------------------------------------------------------
+   BARRA DE USUÁRIO LOGADO (injetada no header via JS)
+   --------------------------------------------------------------------------- */
+#authUserBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-user-nome {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest, #1E4A33);
+  font-family: Figtree, sans-serif;
+}
+
+.auth-btn-entrar {
+  background: var(--forest, #1E4A33);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font: 600 13px Figtree, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.auth-btn-entrar:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.auth-btn-sair {
+  background: transparent;
+  color: var(--muted, #55695B);
+  border: 1.5px solid var(--line, #CBD8CB);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: 600 12px Figtree, sans-serif;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.auth-btn-sair:hover {
+  color: #DC2626;
+  border-color: #DC2626;
+}
+
+/* ---------------------------------------------------------------------------
+   TOAST DE AUTENTICAÇÃO (FALLBACK)
+   --------------------------------------------------------------------------- */
+.auth-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #17281E;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: Figtree, sans-serif;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+  z-index: 200000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+
+.auth-toast.auth-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------------------------------------------------------------------------
+   DARK MODE AUTOMÁTICO
+   --------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .auth-card {
+    background: var(--surface, #16251C);
+    border-color: var(--line, #2A3D31);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+  }
+}
+
+:root[data-theme="dark"] .auth-card {
+  background: var(--surface, #16251C);
+  border-color: var(--line, #2A3D31);
+}
+
