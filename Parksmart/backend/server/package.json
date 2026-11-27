@@ -1,0 +1,15 @@
+{
+  "name": "parksmart-backend",
+  "version": "1.0.0",
+  "description": "Servidor Backend para o sistema ParkSmart com suporte a Serial e WebSockets",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "serialport": "^12.0.0",
+    "ws": "^8.17.0"
+  }
+}

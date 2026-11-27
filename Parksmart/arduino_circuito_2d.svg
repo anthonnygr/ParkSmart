@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%" style="background:#0F172A;font-family:'Segoe UI',Roboto,Helvetica,sans-serif;">
+  <defs>
+    <!-- Filtros de Sombra e Estilos -->
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <linearGradient id="arduinoGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00878F"/>
+      <stop offset="100%" stop-color="#005C63"/>
+    </linearGradient>
+    <linearGradient id="sensorGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="transducerGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <!-- Marcadores de Ponta de Fio -->
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6">
+      <circle cx="5" cy="5" r="4" fill="#F8FAFC" stroke="#000" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Título do Diagrama -->
+  <rect x="25" y="20" width="950" height="55" rx="10" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="45" y="55" fill="#38BDF8" font-size="22" font-weight="bold">Diagrama 2D de Ligações — Arduino Uno + HC-SR04 + LEDs RGB</text>
+  <text x="830" y="55" fill="#94A3B8" font-size="14" font-weight="bold">ParkSmart IoT</text>
+
+  <!-- ==================== ARDUINO UNO 2D ==================== -->
+  <g transform="translate(60, 120)" filter="url(#shadow)">
+    <!-- Placa PCB -->
+    <rect x="0" y="0" width="340" height="420" rx="16" fill="url(#arduinoGradient)" stroke="#00A8B3" stroke-width="2"/>
+    <rect x="25" y="25" width="290" height="370" rx="8" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+
+    <!-- Conector USB e Jack DC -->
+    <rect x="20" y="-20" width="65" height="45" rx="4" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+    <text x="35" y="-5" fill="#1E293B" font-size="10" font-weight="bold">USB</text>
+    <rect x="240" y="-18" width="60" height="55" rx="4" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <text x="255" y="10" fill="#94A3B8" font-size="9">POWER</text>
+
+    <!-- Microcontrolador ATmega328P -->
+    <rect x="110" y="200" width="120" height="40" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+    <text x="125" y="225" fill="#E2E8F0" font-size="12" font-family="monospace">ATmega328P</text>
+
+    <!-- Textos da Placa -->
+    <text x="100" y="100" fill="#FFFFFF" font-size="20" font-weight="bold" letter-spacing="1">ARDUINO</text>
+    <text x="100" y="125" fill="#FDE047" font-size="18" font-weight="bold">UNO</text>
+    <circle cx="280" cy="80" r="12" fill="#E11D48"/>
+    <text x="268" y="105" fill="#CBD5E1" font-size="9">RESET</text>
+
+    <!-- Header Superior (Pinos Digitais 0 a 13 + GND) -->
+    <rect x="30" y="25" width="280" height="24" rx="3" fill="#0F172A" stroke="#334155"/>
+    
+    <!-- Pinos Usados no Header Superior -->
+    <!-- Pino 10 (ECHO) -->
+    <circle cx="150" cy="37" r="5" fill="#EAB308" stroke="#FFFFFF" stroke-width="1.5" id="pin-d10"/>
+    <text x="142" y="62" fill="#E2E8F0" font-size="10" font-weight="bold">D10</text>
+    <text x="135" y="74" fill="#FACC15" font-size="9">(Echo)</text>
+
+    <!-- Pino 9 (TRIG) -->
+    <circle cx="175" cy="37" r="5" fill="#F97316" stroke="#FFFFFF" stroke-width="1.5" id="pin-d9"/>
+    <text x="170" y="62" fill="#E2E8F0" font-size="10" font-weight="bold">D9</text>
+    <text x="164" y="74" fill="#FB923C" font-size="9">(Trig)</text>
+
+    <!-- Pino 6 (LED Vermelho) -->
+    <circle cx="230" cy="37" r="5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.5" id="pin-d6"/>
+    <text x="225" y="62" fill="#E2E8F0" font-size="10" font-weight="bold">D6</text>
+    <text x="221" y="74" fill="#F87171" font-size="9">(Red)</text>
+
+    <!-- Pino 5 (LED Verde) -->
+    <circle cx="250" cy="37" r="5" fill="#22C55E" stroke="#FFFFFF" stroke-width="1.5" id="pin-d5"/>
+    <text x="245" y="62" fill="#E2E8F0" font-size="10" font-weight="bold">D5</text>
+    <text x="238" y="74" fill="#4ADE80" font-size="9">(Green)</text>
+
+    <!-- Pino 3 (LED Azul) -->
+    <circle cx="285" cy="37" r="5" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.5" id="pin-d3"/>
+    <text x="280" y="62" fill="#E2E8F0" font-size="10" font-weight="bold">D3</text>
+    <text x="275" y="74" fill="#60A5FA" font-size="9">(Blue)</text>
+
+    <!-- Header Inferior (POWER: 5V, GND, etc) -->
+    <rect x="70" y="370" width="230" height="24" rx="3" fill="#0F172A" stroke="#334155"/>
+    
+    <!-- Pino 5V -->
+    <circle cx="150" cy="382" r="5" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5" id="pin-5v"/>
+    <text x="142" y="360" fill="#F87171" font-size="11" font-weight="bold">5V</text>
+
+    <!-- Pino GND -->
+    <circle cx="175" cy="382" r="5" fill="#000000" stroke="#FFFFFF" stroke-width="1.5" id="pin-gnd"/>
+    <text x="165" y="360" fill="#94A3B8" font-size="11" font-weight="bold">GND</text>
+  </g>
+
+  <!-- ==================== SENSOR HC-SR04 ==================== -->
+  <g transform="translate(560, 110)" filter="url(#shadow)">
+    <!-- PCB Azul do Sensor -->
+    <rect x="0" y="0" width="370" height="150" rx="14" fill="url(#sensorGradient)" stroke="#3B82F6" stroke-width="2"/>
+    <text x="135" y="28" fill="#FFFFFF" font-size="15" font-weight="bold" letter-spacing="1">HC-SR04</text>
+    <text x="105" y="44" fill="#93C5FD" font-size="11">Sensor Ultrassônico de Vaga</text>
+
+    <!-- Transdutor Ultrassônico 1 (Emissor 'T') -->
+    <circle cx="85" cy="88" r="42" fill="url(#transducerGrad)" stroke="#64748B" stroke-width="3"/>
+    <circle cx="85" cy="88" r="28" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+    <text x="80" y="93" fill="#1E293B" font-size="16" font-weight="bold">T</text>
+
+    <!-- Transdutor Ultrassônico 2 (Receptor 'R') -->
+    <circle cx="285" cy="88" r="42" fill="url(#transducerGrad)" stroke="#64748B" stroke-width="3"/>
+    <circle cx="285" cy="88" r="28" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+    <text x="279" y="93" fill="#1E293B" font-size="16" font-weight="bold">R</text>
+
+    <!-- Pinos de Conexão na base do HC-SR04 -->
+    <g transform="translate(145, 115)">
+      <rect x="-10" y="0" width="90" height="28" rx="4" fill="#0F172A" stroke="#475569"/>
+      
+      <!-- VCC -->
+      <circle cx="0" cy="14" r="5" fill="#EF4444" stroke="#FFF" stroke-width="1.5"/>
+      <text x="-12" y="-6" fill="#F87171" font-size="11" font-weight="bold">VCC</text>
+
+      <!-- TRIG -->
+      <circle cx="22" cy="14" r="5" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+      <text x="10" y="-6" fill="#FB923C" font-size="11" font-weight="bold">TRIG</text>
+
+      <!-- ECHO -->
+      <circle cx="45" cy="14" r="5" fill="#EAB308" stroke="#FFF" stroke-width="1.5"/>
+      <text x="35" y="-6" fill="#FACC15" font-size="11" font-weight="bold">ECHO</text>
+
+      <!-- GND -->
+      <circle cx="68" cy="14" r="5" fill="#000000" stroke="#FFF" stroke-width="1.5"/>
+      <text x="58" y="-6" fill="#94A3B8" font-size="11" font-weight="bold">GND</text>
+    </g>
+  </g>
+
+  <!-- ==================== BLOCO DE LEDs (PROTOBOARD) ==================== -->
+  <g transform="translate(560, 340)" filter="url(#shadow)">
+    <!-- Mini Placa / Protoboard dos LEDs -->
+    <rect x="0" y="0" width="370" height="220" rx="14" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+    <text x="20" y="32" fill="#E2E8F0" font-size="16" font-weight="bold">Sinalização da Vaga (LEDs)</text>
+    <text x="20" y="50" fill="#94A3B8" font-size="11">LED RGB ou 3 LEDs Individuais com resistores 220Ω</text>
+
+    <!-- LED VERMELHO (Ocupada) -->
+    <g transform="translate(60, 80)">
+      <circle cx="0" cy="0" r="18" fill="#EF4444" stroke="#FCA5A5" stroke-width="2"/>
+      <circle cx="0" cy="0" r="8" fill="#B91C1C"/>
+      <text x="-26" y="35" fill="#FCA5A5" font-size="12" font-weight="bold">VERMELHO</text>
+      <text x="-18" y="50" fill="#CBD5E1" font-size="10">Ocupada</text>
+      <!-- Resistor 220R -->
+      <rect x="-12" y="65" width="24" height="12" rx="3" fill="#D97706" stroke="#FDE68A"/>
+      <text x="-18" y="93" fill="#FBBF24" font-size="10">220Ω</text>
+      <circle cx="0" cy="105" r="4.5" fill="#EF4444" stroke="#FFF" stroke-width="1.5"/>
+    </g>
+
+    <!-- LED VERDE (Livre) -->
+    <g transform="translate(185, 80)">
+      <circle cx="0" cy="0" r="18" fill="#22C55E" stroke="#86EFAC" stroke-width="2"/>
+      <circle cx="0" cy="0" r="8" fill="#15803D"/>
+      <text x="-18" y="35" fill="#86EFAC" font-size="12" font-weight="bold">VERDE</text>
+      <text x="-12" y="50" fill="#CBD5E1" font-size="10">Livre</text>
+      <!-- Resistor 220R -->
+      <rect x="-12" y="65" width="24" height="12" rx="3" fill="#D97706" stroke="#FDE68A"/>
+      <text x="-18" y="93" fill="#FBBF24" font-size="10">220Ω</text>
+      <circle cx="0" cy="105" r="4.5" fill="#22C55E" stroke="#FFF" stroke-width="1.5"/>
+    </g>
+
+    <!-- LED AZUL (Reservada) -->
+    <g transform="translate(305, 80)">
+      <circle cx="0" cy="0" r="18" fill="#3B82F6" stroke="#93C5FD" stroke-width="2"/>
+      <circle cx="0" cy="0" r="8" fill="#1D4ED8"/>
+      <text x="-14" y="35" fill="#93C5FD" font-size="12" font-weight="bold">AZUL</text>
+      <text x="-22" y="50" fill="#CBD5E1" font-size="10">Reservada</text>
+      <!-- Resistor 220R -->
+      <rect x="-12" y="65" width="24" height="12" rx="3" fill="#D97706" stroke="#FDE68A"/>
+      <text x="-18" y="93" fill="#FBBF24" font-size="10">220Ω</text>
+      <circle cx="0" cy="105" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+    </g>
+
+    <!-- Barra de GND Comum para os Cátodos -->
+    <line x1="40" y1="130" x2="320" y2="130" stroke="#64748B" stroke-width="3" stroke-dasharray="4"/>
+    <text x="140" y="148" fill="#94A3B8" font-size="11">Cátodo Comum (GND)</text>
+    <circle cx="185" cy="160" r="5" fill="#000000" stroke="#FFF" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== CABOS / JUMPER WIRES ==================== -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1. Vermelho 5V: Arduino 5V -> HC-SR04 VCC -->
+    <path d="M 210,502 C 210,590 530,590 540,300 C 540,245 700,245 705,240" stroke="#EF4444" stroke-width="3.5"/>
+    <text x="370" y="575" fill="#EF4444" font-size="12" font-weight="bold">5V (Alimentação)</text>
+
+    <!-- 2. Laranja TRIG: Arduino Pin 9 -> HC-SR04 TRIG -->
+    <path d="M 235,157 C 235,100 680,80 727,240" stroke="#F97316" stroke-width="3"/>
+    <text x="430" y="90" fill="#FB923C" font-size="12" font-weight="bold">D9 ➔ TRIG</text>
+
+    <!-- 3. Amarelo ECHO: Arduino Pin 10 -> HC-SR04 ECHO -->
+    <path d="M 210,157 C 210,75 730,60 750,240" stroke="#EAB308" stroke-width="3"/>
+    <text x="430" y="68" fill="#FACC15" font-size="12" font-weight="bold">D10 ➔ ECHO</text>
+
+    <!-- 4. Fio D6 -> LED Vermelho -->
+    <path d="M 290,157 C 290,270 480,280 620,445" stroke="#EF4444" stroke-width="3" stroke-dasharray="7 2"/>
+    <text x="360" y="270" fill="#F87171" font-size="11" font-weight="bold">D6 ➔ Red LED</text>
+
+    <!-- 5. Fio D5 -> LED Verde -->
+    <path d="M 310,157 C 310,300 550,330 745,445" stroke="#22C55E" stroke-width="3"/>
+    <text x="400" y="320" fill="#4ADE80" font-size="11" font-weight="bold">D5 ➔ Green LED</text>
+
+    <!-- 6. Fio D3 -> LED Azul -->
+    <path d="M 345,157 C 345,340 650,360 865,445" stroke="#3B82F6" stroke-width="3"/>
+    <text x="430" y="360" fill="#60A5FA" font-size="11" font-weight="bold">D3 ➔ Blue LED</text>
+
+    <!-- 7. Terra (GND): Arduino GND -> HC-SR04 GND e LEDs GND -->
+    <path d="M 235,502 C 235,550 500,530 745,500" stroke="#94A3B8" stroke-width="4"/>
+    <path d="M 745,500 C 780,480 773,280 773,240" stroke="#94A3B8" stroke-width="3.5"/>
+    <text x="360" y="525" fill="#CBD5E1" font-size="12" font-weight="bold">GND (Terra Comum)</text>
+  </g>
+
+  <!-- Legenda Informativa no Rodapé -->
+  <rect x="25" y="580" width="950" height="50" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="40" y="610" fill="#94A3B8" font-size="13">
+    💡 <tspan fill="#4ADE80" font-weight="bold">Verde</tspan>: Vaga Livre  |  
+    <tspan fill="#60A5FA" font-weight="bold">Azul</tspan>: Vaga Reservada pelo site  |  
+    <tspan fill="#F87171" font-weight="bold">Vermelho</tspan>: Carro estacionado (Sensor &lt; 10 cm)
+  </text>
+  <text x="760" y="610" fill="#38BDF8" font-size="12">USB: Comunicação Serial 9600 Baud</text>
+</svg>

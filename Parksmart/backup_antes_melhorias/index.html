@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ParkSmart — Estacionamento do Parque Ecológico de Indaiatuba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Sistema de Autenticação de Usuários (plug-and-play, não altera o CSS principal) -->
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#1E4A33" />
+          <path d="M11 24V8h6.5a5 5 0 010 10H11" fill="none" stroke="#E9B311" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div>ParkSmart<small>Parque Ecológico de Indaiatuba</small></div>
+      </div>
+      <!-- Botão discreto para autenticação de administrador -->
+      <button id="btnAdminLogin" class="admin-login-btn" title="Área Restrita (Apresentador / Administrador)">
+        🔒 Admin
+      </button>
+      <nav aria-label="Seções">
+        <button data-v="visao" aria-current="page">Visão geral</button>
+        <button data-v="reservar">Reservar</button>
+        <button data-v="stats">Estatísticas</button>
+        <button data-v="sobre">Sobre</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- CONTÊINER OCULTO DO ARDUINO (ESCONDIDO DA VIEW PRINCIPAL VIA CSS)        -->
+  <!-- Inicialmente oculto com style="display: none;"                            -->
+  <!-- Revelado apenas por script após inserção correta da senha 'admin_teste'   -->
+  <!-- ========================================================================= -->
+  <div id="adminHardwareContainer" class="admin-hardware-bar" style="display: none;">
+    <div class="admin-hardware-inner">
+      <div class="admin-tag-status">
+        <span class="admin-pulse-dot"></span>
+        <span><strong>Painel do Apresentador</strong> — Modo Administrador Ativo</span>
+      </div>
+
+      <!-- Controles de Hardware movidos para este contêiner oculto -->
+      <div class="arduino-box">
+        <button id="btnConnectArduino" class="arduino-btn">🔌 Conectar Arduino</button>
+        <span id="arduinoBadge" class="arduino-badge offline">Arduino Offline</span>
+      </div>
+
+      <!-- Botão para re-bloquear e ocultar novamente os controles -->
+      <button id="btnLockAdmin" class="btn-lock-admin" title="Bloquear painel e ocultar da tela">
+        ✕ Ocultar Controles
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Visão Geral / Mapa das Vagas -->
+    <section id="visao">
+      <div class="hero">
+        <div>
+          <h1>Encontre uma vaga antes de chegar ao parque.</h1>
+          <div class="big">
+            <div class="num" id="nFree">2</div><span>vagas livres agora</span>
+          </div>
+          <div class="hero-status-bar">
+            <div class="status-bar-left">
+              <span class="status-live-label">
+                <span class="status-pulse-dot" aria-hidden="true"></span>
+                Monitoramento Ativo (6 vagas):
+              </span>
+              <div class="status-pills">
+                <span class="status-pill pill-free">Livre</span>
+                <span class="status-pill pill-busy">Ocupada</span>
+                <span class="status-pill pill-res">Reservada</span>
+              </div>
+            </div>
+            <div class="status-bar-right">
+              <span class="iot-hardware-pill">⚡ <strong>Vaga 01 [IoT]:</strong> Sensor + LEDs (Arduino Uno)</span>
+            </div>
+          </div>
+          <p class="upd" id="upd">Atualizado agora</p>
+        </div>
+        <div>
+          <div class="lot" id="lot" aria-label="Mapa do estacionamento (6 vagas)">
+            <div class="row">
+              <button class="spot free iot-spot" data-id="1" aria-label="Vaga V01, PcD, livre"><span class="tag">PcD</span><b>V01</b><em>Livre</em></button>
+              <button class="spot busy" data-id="2" tabindex="-1" aria-label="Vaga V02, PcD, ocupada"><span class="tag">PcD</span><b>V02</b><span class="car"></span><em>Ocupada</em></button>
+              <button class="spot busy" data-id="3" tabindex="-1" aria-label="Vaga V03, ocupada"><b>V03</b><span class="car"></span><em>Ocupada</em></button>
+            </div>
+            <div class="lane"><i>Sentido de circulação</i></div>
+            <div class="row">
+              <button class="spot free" data-id="4" aria-label="Vaga V04, livre"><b>V04</b><em>Livre</em></button>
+              <button class="spot res" data-id="5" tabindex="-1" aria-label="Vaga V05, reservada"><b>V05</b><em>Reservada</em></button>
+              <button class="spot busy" data-id="6" tabindex="-1" aria-label="Vaga V06, EV, ocupada"><span class="tag">EV</span><b>V06</b><span class="car"></span><em>Ocupada</em></button>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--free)"></i>Livre (LED Verde)</span>
+            <span><i style="background:var(--busy)"></i>Ocupada (LED Vermelho)</span>
+            <span><i style="background:var(--res)"></i>Reservada (LED Azul)</span>
+            <span><i style="background:var(--ipe)"></i>PcD · EV</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div>
+          <div class="num" id="sFree">2</div>
+          <p>Vagas disponíveis</p>
+        </div>
+        <div>
+          <div class="num" id="sBusy">4</div>
+          <p>Ocupadas, incluindo reservadas</p>
+        </div>
+        <div>
+          <div class="num" id="sPct">67%</div>
+          <p>Ocupação do total</p>
+          <div class="track"><i id="bar"></i></div>
+        </div>
+        <div>
+          <div class="num">6/6</div>
+          <p>Sensores ativos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Reservar Vaga -->
+    <section id="reservar">
+      <h2>Reservar uma vaga</h2>
+      <p class="lead">A vaga fica guardada por 30 minutos ou no horário selecionado. Ao reservar a vaga <strong>V01
+          (Arduino)</strong>, o sinal físico mudará instantaneamente para Azul!</p>
+      <div class="panel">
+        <label for="fSpotBtn">Vaga</label>
+        <div class="spot-combobox" id="spotCombobox">
+          <select id="fSpot" style="display:none;" aria-hidden="true" tabindex="-1"></select>
+          <button type="button" id="fSpotBtn" class="spot-combobox-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="fSpotLabel">V01 · PcD</span>
+            <span class="spot-combobox-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <ul id="fSpotMenu" class="spot-dropdown-menu" role="listbox" aria-label="Opções de vaga"></ul>
+        </div>
+
+        <label for="fTime">Horário previsto de chegada</label>
+        <div class="time-combobox" id="timeCombobox">
+          <input id="fTime" type="text" value="Imediato (próximos 30 minutos)" placeholder="HH:MM (08:00 às 23:30)" inputmode="numeric" autocomplete="off" spellcheck="false">
+          <button type="button" id="fTimeToggle" class="time-combobox-arrow" aria-label="Abrir lista de horários" tabindex="-1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul id="fTimeMenu" class="time-dropdown-menu" role="listbox" aria-label="Opções de horário">
+            <li class="time-option active" data-value="Imediato (próximos 30 minutos)">Imediato (próximos 30 minutos)</li>
+            <li class="time-option" data-value="08:00">08:00</li>
+            <li class="time-option" data-value="08:30">08:30</li>
+            <li class="time-option" data-value="09:00">09:00</li>
+            <li class="time-option" data-value="09:30">09:30</li>
+            <li class="time-option" data-value="10:00">10:00</li>
+            <li class="time-option" data-value="10:30">10:30</li>
+            <li class="time-option" data-value="11:00">11:00</li>
+            <li class="time-option" data-value="11:30">11:30</li>
+            <li class="time-option" data-value="12:00">12:00</li>
+            <li class="time-option" data-value="12:30">12:30</li>
+            <li class="time-option" data-value="13:00">13:00</li>
+            <li class="time-option" data-value="13:30">13:30</li>
+            <li class="time-option" data-value="14:00">14:00</li>
+            <li class="time-option" data-value="14:30">14:30</li>
+            <li class="time-option" data-value="15:00">15:00</li>
+            <li class="time-option" data-value="15:30">15:30</li>
+            <li class="time-option" data-value="16:00">16:00</li>
+            <li class="time-option" data-value="16:30">16:30</li>
+            <li class="time-option" data-value="17:00">17:00</li>
+            <li class="time-option" data-value="17:30">17:30</li>
+            <li class="time-option" data-value="18:00">18:00</li>
+            <li class="time-option" data-value="18:30">18:30</li>
+            <li class="time-option" data-value="19:00">19:00</li>
+            <li class="time-option" data-value="19:30">19:30</li>
+            <li class="time-option" data-value="20:00">20:00</li>
+            <li class="time-option" data-value="20:30">20:30</li>
+            <li class="time-option" data-value="21:00">21:00</li>
+            <li class="time-option" data-value="21:30">21:30</li>
+            <li class="time-option" data-value="22:00">22:00</li>
+            <li class="time-option" data-value="22:30">22:30</li>
+            <li class="time-option" data-value="23:00">23:00</li>
+            <li class="time-option" data-value="23:30">23:30</li>
+          </ul>
+        </div>
+        <span id="fTimeError" class="time-error-msg" role="alert">Horário fora do funcionamento permitido</span>
+
+        <label for="fName">Nome</label>
+        <input id="fName" type="text" name="ps_custom_driver" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Maria Souza">
+
+        <label for="fPlate">Placa do veículo</label>
+        <input id="fPlate" type="text" name="ps_custom_plate" autocomplete="off" maxlength="7" placeholder="ABC1D23" style="text-transform:uppercase">
+
+        <button class="cta" id="bRes">Reservar vaga</button>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+
+      <!-- Painel de Reservas Ativas do Usuário (com opção de Cancelar Reserva) -->
+      <div id="userReservationsBox" style="display:none;margin-top:28px;" class="panel">
+        <h3 style="font-size:16px;font-weight:700;margin:0 0 8px;color:var(--ink);">🔒 Suas Reservas Ativas (Travadas)
+        </h3>
+        <p class="lead" style="font-size:13px;margin-bottom:14px;">Estas vagas estão protegidas contra atualizações
+          automáticas e dados do servidor. O status não será alterado até você cancelar ativamente.</p>
+        <div id="userReservationsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+
+    <!-- 4. Estatísticas -->
+    <section id="stats">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2>Estatísticas e Fluxo em Tempo Real</h2>
+          <p class="lead">Dados sincronizados continuamente com os sensores das 6 vagas e o Arduino Uno.</p>
+        </div>
+        <p class="upd" id="statsUpd" style="margin:0;">Atualizado agora</p>
+      </div>
+
+      <div class="stats" style="margin-top:24px;margin-bottom:28px;">
+        <div>
+          <div class="num" id="sStatPct">67%</div>
+          <p>Ocupação atual</p>
+          <div class="track"><i id="sStatBar" style="width:67%;"></i></div>
+        </div>
+        <div>
+          <div class="num" id="sStatFree">2</div>
+          <p>Vagas livres agora</p>
+        </div>
+        <div>
+          <div class="num" id="sStatBusy">4</div>
+          <p>Vagas ocupadas/reservadas</p>
+        </div>
+        <div>
+          <div class="num" id="sStatRotations">14</div>
+          <p>Movimentações registradas</p>
+        </div>
+      </div>
+
+      <!-- Seletor de Dia e Indicador de Pico Real da Vida Real -->
+      <div class="day-selector-container">
+        <div class="day-badge-live">
+          <span class="pulse-dot"></span>
+          <span id="currentDayBadge">Sexta-feira (Hoje) · Pico Noturno em Andamento</span>
+        </div>
+        <div class="day-selector" id="daySelector" aria-label="Seletor de dia da semana">
+          <button data-day="1">Seg</button>
+          <button data-day="2">Ter</button>
+          <button data-day="3">Qua</button>
+          <button data-day="4">Qui</button>
+          <button data-day="5" class="active">Sex</button>
+          <button data-day="6">Sáb</button>
+          <button data-day="0">Dom</button>
+        </div>
+      </div>
+
+      <div
+        style="margin-top:14px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;">
+        <h3 style="font-size:18px;font-weight:700;margin:0;">Curva de Ocupação Diária (08h às 23h)</h3>
+        <span style="font-size:12px;color:var(--muted);"><span
+            style="display:inline-block;width:10px;height:10px;background:var(--ipe);border-radius:2px;vertical-align:-1px;margin-right:4px;"></span>Pico
+          &ge; 90% &nbsp; <span
+            style="display:inline-block;width:10px;height:10px;background:var(--res);border-radius:2px;vertical-align:-1px;margin-right:4px;"></span>Horário
+          Atual</span>
+      </div>
+      <p class="lead" id="statsLead" style="margin-top:6px;margin-bottom:12px;">Carregando análise de fluxo...</p>
+      <div class="chart" id="chart" role="img" aria-label="Gráfico de ocupação por horário"></div>
+      <div class="hrs" id="hrs"></div>
+
+      <div class="stats-log" style="margin-top:32px;">
+        <h3>⚡ Fluxo Recente de Vagas (Ao Vivo)</h3>
+        <ul id="statsLogList"></ul>
+      </div>
+    </section>
+
+    <!-- 5. Sobre -->
+    <section id="sobre">
+      <h2>Sobre o ParkSmart</h2>
+      <p class="lead">Um painel para quem vai ao Parque Ecológico de Indaiatuba saber, antes de sair de casa, se vai
+        achar vaga.</p>
+      <dl>
+        <dt>Sensores nas vagas</dt>
+        <dd>Cada uma das 6 vagas tem um sensor que detecta se há um veículo estacionado.</dd>
+        <dt>Atualização contínua</dt>
+        <dd>O painel recebe os dados a cada poucos segundos e atualiza o mapa sozinho.</dd>
+        <dt>Vagas especiais</dt>
+        <dd>Há vagas acessíveis (PcD) e para carregamento de veículos elétricos (EV), identificadas no mapa.</dd>
+        <dt>Reservas</dt>
+        <dd>É possível guardar uma vaga livre por 30 minutos informando nome e placa.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="ps-footer">
+    <div class="ps-footer-container">
+      <div class="ps-footer-grid">
+        <!-- Coluna 1: Localização -->
+        <div class="ps-footer-item">
+          <div class="ps-footer-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="ps-footer-text">
+            <h4>Localização</h4>
+            <p>Av. Eng. Fábio Roberto Barnabé, 3379 -
+              Jardim do Vale 2, Indaiatuba - SP, 13345-755</p>
+          </div>
+        </div>
+        
+        <!-- Coluna 2: Contato -->
+        <div class="ps-footer-item">
+          <div class="ps-footer-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+          </div>
+          <div class="ps-footer-text">
+            <h4>Fale Conosco</h4>
+            <p>Telefone: (19) 3816-6030<br>WhatsApp: (19) 3816-6030</p>
+          </div>
+        </div>
+
+        <!-- Coluna 3: Horários -->
+        <div class="ps-footer-item">
+          <div class="ps-footer-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="ps-footer-text">
+            <h4>Horário de Funcionamento</h4>
+            <p>Segunda a Domingo<br>08h00 às 23h00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linha Final Centralizada -->
+      <div class="ps-footer-bottom">
+        <p>ParkSmart © 2026. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Elemento de Alertas / Toast -->
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- Modal Customizado de Confirmação de Cancelamento de Reserva -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Fechar janela">✕</button>
+
+      <div class="modal-header">
+        <div class="modal-icon-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+            <line x1="12" y1="2" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="modal-tag">Liberar Vaga</span>
+          <h2 id="modalTitle" class="modal-title">Cancelar Reserva?</h2>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc">Você está prestes a cancelar a sua reserva ativa. A vaga voltará a ficar imediatamente
+          disponível para outros motoristas no mapa.</p>
+
+        <div class="modal-details-card">
+          <div class="modal-spot-pill">
+            <span class="pill-label">Vaga</span>
+            <span class="pill-value" id="modalSpotVal">V06</span>
+          </div>
+          <div class="modal-divider"></div>
+          <div class="modal-plate-pill">
+            <span class="pill-label">Placa do Veículo</span>
+            <span class="pill-value plate-code" id="modalPlateVal">ABC1234</span>
+          </div>
+        </div>
+
+        <p class="modal-extra-info" id="modalExtraVal">Motorista: Maria Souza</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn modal-btn-cancel" id="modalBtnKeep">Manter Reserva</button>
+        <button class="modal-btn modal-btn-confirm" id="modalBtnConfirm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Sim, Liberar Vaga
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL DE AUTENTICAÇÃO DO ADMINISTRADOR (HTML/JS PURO)                     -->
+  <!-- ========================================================================= -->
+  <div id="adminModal" class="modal-overlay" style="display: none;" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="adminModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="adminModalClose" aria-label="Fechar janela">✕</button>
+
+      <div class="modal-header">
+        <div class="modal-icon-badge" style="background: rgba(30, 74, 51, 0.15); color: var(--forest);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="modal-tag">Área Restrita</span>
+          <h2 id="adminModalTitle" class="modal-title">Acesso Administrativo</h2>
+        </div>
+      </div>
+
+      <form id="adminLoginForm" onsubmit="return false;">
+        <div class="modal-body">
+          <p class="modal-desc">Insira a senha de administrador para liberar o contêiner de hardware e conectar o
+            Arduino Uno para a apresentação.</p>
+
+          <div style="margin-top: 16px;">
+            <label for="adminPasswordInput"
+              style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink);">Senha de
+              Acesso</label>
+            <!-- Wrapper relativo para posicionar o ícone de olho dentro do input -->
+            <div class="admin-input-wrapper">
+              <input type="password" id="adminPasswordInput" placeholder="Digite a senha de administrador..."
+                autocomplete="current-password" class="admin-password-input">
+              <!-- Botão de olho: alterna visibilidade da senha (mostrar/ocultar) -->
+              <button type="button" id="btnTogglePassword" class="admin-eye-btn" title="Mostrar/Ocultar senha"
+                aria-label="Alternar visibilidade da senha">
+                <!-- Ícone de olho aberto (visível por padrão = senha oculta) -->
+                <svg id="eyeIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <!-- Ícone de olho fechado (visível quando a senha está exposta) -->
+                <svg id="eyeIconClosed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path
+                    d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                  </path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <!-- Mensagem de erro: aparece com borda vermelha ao errar a senha -->
+            <p id="adminPasswordError" style="display:none;" class="admin-error-msg">❌ Senha incorreta, tente novamente.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="modal-btn modal-btn-cancel" id="adminModalCancel">Cancelar</button>
+          <button type="submit" class="modal-btn modal-btn-confirm" id="adminModalSubmit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Liberar Painel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts modularizados -->
+  <script src="js/serial.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
